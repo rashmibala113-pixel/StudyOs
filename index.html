@@ -1,0 +1,429 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudyOS | Smart Study Planner</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>Study<span>OS</span></h2>
+                <p>Your academic command centre</p>
+            </div>
+
+            <nav class="navigation">
+
+                <p class="nav-heading">WORKSPACE</p>
+
+                <button class="nav-link active" data-page="dashboard">
+                    Dashboard
+                </button>
+
+                <button class="nav-link" data-page="analyzer">
+                    Syllabus Analyzer
+                </button>
+
+                <button class="nav-link" data-page="roadmap">
+                    Study Goals
+                </button>
+
+                <button class="nav-link" data-page="planner">
+                    Daily Planner
+                </button>
+
+                <button class="nav-link" data-page="exams">
+                    Exam Planner
+                </button>
+
+                <button class="nav-link" data-page="assistant">
+                    AI Assistant
+                </button>
+
+                <button class="nav-link" data-page="progress">
+                    Progress Tracker
+                </button>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Study smarter, not harder.</p>
+            </div>
+
+        </aside>
+
+        <main class="main-content">
+
+            <section class="page-section active" id="dashboard">
+
+                <header class="topbar">
+                    <div>
+                        <p class="greeting">YOUR PERSONAL STUDY SPACE</p>
+                        <h1>Welcome back, Student!</h1>
+                        <p class="subtitle">
+                            Let's make today productive.
+                        </p>
+                    </div>
+
+                    <div class="profile">
+                        <div class="profile-avatar">S</div>
+                        <span>Student</span>
+                    </div>
+                </header>
+
+
+                <div class="stats-container">
+
+                    <div class="stat-card">
+                        <p>Study Hours</p>
+                        <h2>0 hrs</h2>
+                        <span>Today's focus time</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Tasks Completed</p>
+                        <h2>0 / 0</h2>
+                        <span>Daily progress</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Syllabus Progress</p>
+                        <h2>0%</h2>
+                        <span>Overall completion</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Upcoming Exams</p>
+                        <h2>0</h2>
+                        <span>Exams scheduled</span>
+                    </div>
+
+                </div>
+
+
+                <div class="dashboard-grid">
+
+                    <div class="content-card">
+
+                        <h2>Today's Study Routine</h2>
+
+                        <div class="empty-state">
+                            <p>No study routine generated yet.</p>
+                            <p>Upload your syllabus to get started.</p>
+
+                            <button class="primary-btn"
+                                data-go="analyzer">
+                                Analyze Syllabus
+                            </button>
+                        </div>
+
+                    </div>
+
+
+                    <div class="content-card">
+
+                        <h2>StudyOS Recommendation</h2>
+
+                        <div class="empty-state">
+                            <p>Your personalized recommendations
+                                will appear here.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="page-section" id="analyzer">
+
+                <header class="page-header">
+                    <p class="greeting">SMART SYLLABUS ANALYSIS</p>
+                    <h1>Syllabus Analyzer</h1>
+                    <p class="subtitle">
+                        Upload your syllabus and let StudyOS
+                        understand your academic requirements.
+                    </p>
+                </header>
+
+
+                <div class="content-card">
+
+                    <h2>Upload Your Syllabus</h2>
+
+                    <p class="section-description">
+                        Supported formats: PDF, DOCX and Images.
+                    </p>
+
+                    <form id="upload-form">
+
+                        <div class="upload-area">
+
+                            <h3>Upload your document</h3>
+
+                            <p>
+                                Choose a file from your device.
+                            </p>
+
+                            <input
+                                type="file"
+                                id="syllabus-file"
+                                accept=".pdf,.docx,.png,.jpg,.jpeg"
+                            >
+
+                        </div>
+
+                        <p class="or-text">OR</p>
+
+                        <label for="syllabus-url">
+                            Enter syllabus URL
+                        </label>
+
+                        <input
+                            type="url"
+                            id="syllabus-url"
+                            placeholder="https://example.com/syllabus"
+                        >
+
+                        <button type="submit" class="primary-btn">
+                            Analyze Syllabus
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <div class="content-card">
+
+                    <h2>Analysis Results</h2>
+
+                    <p id="analysis-status">
+                        Your syllabus analysis will appear here.
+                    </p>
+
+                    <div id="analysis-results"></div>
+
+                </div>
+
+            </section>
+
+            <section class="page-section" id="roadmap">
+
+                <header class="page-header">
+                    <p class="greeting">YOUR LEARNING JOURNEY</p>
+                    <h1>Study Roadmap</h1>
+                    <p class="subtitle">
+                        Your personalized preparation roadmap.
+                    </p>
+                </header>
+
+                <div class="content-card">
+
+                    <h2>Overall Syllabus Progress</h2>
+
+                    <p id="roadmap-progress">0% Completed</p>
+
+                    <div id="roadmap-subjects">
+                        <p>
+                            Analyze your syllabus first to
+                            generate your roadmap.
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="page-section" id="planner">
+
+                <header class="page-header">
+                    <p class="greeting">PLAN YOUR DAY</p>
+                    <h1>Daily Planner</h1>
+                    <p class="subtitle">
+                        Follow your personalized study routine.
+                    </p>
+                </header>
+
+                <div class="content-card">
+
+                    <h2>Today's Schedule</h2>
+
+                    <div id="daily-schedule">
+                        <p>Your generated timetable will appear here.</p>
+                    </div>
+
+                </div>
+
+                <div class="content-card">
+
+                    <h2>Missed Tasks</h2>
+
+                    <div id="missed-tasks">
+                        <p>No pending tasks to display.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="page-section" id="exams">
+
+                <header class="page-header">
+                    <p class="greeting">PREPARE WITH CONFIDENCE</p>
+                    <h1>Exam Planner</h1>
+                    <p class="subtitle">
+                        Keep track of your upcoming examinations.
+                    </p>
+                </header>
+
+                <div class="content-card">
+
+                    <h2>Add an Examination</h2>
+
+                    <form id="exam-form">
+
+                        <label for="exam-subject">
+                            Subject Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="exam-subject"
+                            placeholder="Enter subject name"
+                            required
+                        >
+
+                        <label for="exam-date">
+                            Examination Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="exam-date"
+                            required
+                        >
+
+                        <button type="submit" class="primary-btn">
+                            Add Examination
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div class="content-card">
+
+                    <h2>Upcoming Examinations</h2>
+
+                    <div id="exam-list">
+                        <p>No examinations added yet.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="page-section" id="assistant">
+
+                <header class="page-header">
+                    <p class="greeting">YOUR PERSONAL STUDY COMPANION</p>
+                    <h1>AI Study Assistant</h1>
+                    <p class="subtitle">
+                        Ask questions and understand difficult concepts.
+                    </p>
+                </header>
+
+                <div class="content-card">
+
+                    <div id="chat-messages">
+                        <p>
+                            Hello! I'm your StudyOS assistant.
+                            What would you like to learn today?
+                        </p>
+                    </div>
+
+                    <form id="chat-form">
+
+                        <input
+                            type="text"
+                            id="chat-input"
+                            placeholder="Ask your study question..."
+                        >
+
+                        <button type="submit" class="primary-btn">
+                            Send
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+            <section class="page-section" id="progress">
+
+                <header class="page-header">
+                    <p class="greeting">YOUR ACADEMIC PERFORMANCE</p>
+                    <h1>Progress Tracker</h1>
+                    <p class="subtitle">
+                        See how far you've come.
+                    </p>
+                </header>
+
+                <div class="stats-container">
+
+                    <div class="stat-card">
+                        <p>Total Study Hours</p>
+                        <h2 id="total-hours">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Topics Completed</p>
+                        <h2 id="completed-topics">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Topics Remaining</p>
+                        <h2 id="remaining-topics">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Overall Progress</p>
+                        <h2 id="overall-progress">0%</h2>
+                    </div>
+
+                </div>
+
+                <div class="content-card">
+
+                    <h2>Subject-wise Performance</h2>
+
+                    <div id="subject-progress">
+                        <p>Your progress report will appear here.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+        </main>
+
+    </div>
+
+
+    <script src="js/dashboard.js"></script>
+
+</body>
+</html>
